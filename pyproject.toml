@@ -1,2 +1,10 @@
+[project]
+name = "afci-video-maker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "streamlit>=1.68.0,<2.0.0",
+]
+
 [tool.vercel]
 entrypoint = "vercel_app:app"
