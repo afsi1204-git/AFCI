@@ -38,10 +38,14 @@ deploy using the Python framework preset. `vercel.json` enables Fluid Compute
 for Streamlit's WebSocket connection and includes the custom component assets.
 
 Vercel's default function request-body limit is 4.5 MB, so uploads are limited
-to 4 MB on Vercel; local runs retain the 50 MB limit. Larger Vercel uploads
-require enabling Vercel's 20 MiB request-body option on an eligible plan and
-raising the app's upload limit accordingly. Vercel function duration limits
-can close active WebSocket sessions, so users may need to reconnect.
+to 4 MB on Vercel by default; local runs retain the 50 MB limit. To allow
+uploads up to 19 MB on Vercel, enable its 20 MiB request-body option: use an
+eligible Pro or Enterprise plan, enable Fluid Compute, set function memory to
+4 GB in the Vercel project settings, and add the environment variable
+`VERCEL_SUPPORT_LARGE_REQUEST_BODY=1` for the deployment environments. The app
+uses the 19 MB limit only when that variable is set. Redeploy after changing
+these settings. Vercel function duration limits can close active WebSocket
+sessions, so users may need to reconnect.
 
 Uploaded media is sent to the deployed app server for processing and isn't
 persisted by this app. The Vercel function's in-memory session also isn't

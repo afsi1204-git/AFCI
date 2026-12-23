@@ -37,7 +37,13 @@ if not st.session_state.get("studio_open", False):
 st.session_state.setdefault("image_zoom", 100)
 
 IS_VERCEL = os.environ.get("VERCEL") == "1"
-MAX_UPLOAD_SIZE = 4 if IS_VERCEL else 50
+VERCEL_LARGE_REQUEST_BODY_ENABLED = (
+    os.environ.get("VERCEL_SUPPORT_LARGE_REQUEST_BODY") == "1"
+)
+if IS_VERCEL:
+    MAX_UPLOAD_SIZE = 19 if VERCEL_LARGE_REQUEST_BODY_ENABLED else 4
+else:
+    MAX_UPLOAD_SIZE = 50
 IMAGE_EXTENSIONS = {".bmp", ".jpg", ".jpeg", ".png", ".webp"}
 
 st.title("AFCI Video Maker")
