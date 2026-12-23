@@ -449,7 +449,7 @@ export default function (component) {
 
     const updateMediaSource = (nextData) => {
       const nextId = `${nextData.mediaType || "video"}:${nextData.media_id || ""}`;
-      if ((!nextData.video && !nextData.mediaUrl) || nextId === currentVideoId) return;
+      if (!nextData.video || nextId === currentVideoId) return;
       currentVideoId = nextId;
       currentMediaType = nextData.mediaType === "image" ? "image" : "video";
       currentFilename = nextData.filename || "";
@@ -462,16 +462,12 @@ export default function (component) {
       image.removeAttribute("src");
       showMessage("Loading your media…");
       playbackState.textContent = "LOADING";
-      image.crossOrigin = "anonymous";
-      video.crossOrigin = "anonymous";
       if (currentMediaType === "image") {
         image.onload = onLoaded;
         image.onerror = onVideoError;
-        image.src = nextData.mediaUrl ||
-          `data:${nextData.mime || "image/png"};base64,${nextData.video}`;
+        image.src = `data:${nextData.mime || "image/png"};base64,${nextData.video}`;
       } else {
-        video.src = nextData.mediaUrl ||
-          `data:${nextData.mime || "video/mp4"};base64,${nextData.video}`;
+        video.src = `data:${nextData.mime || "video/mp4"};base64,${nextData.video}`;
         video.muted = true;
         video.load();
       }

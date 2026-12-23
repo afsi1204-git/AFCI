@@ -32,25 +32,12 @@ is supported in current Chromium-based browsers.
 
 ## Deploy to Vercel
 
-The project includes a Vercel ASGI entry point and configuration. Import this
-repository into Vercel with the repository root as the project root, then
-deploy using the Python framework preset. `vercel.json` enables Fluid Compute
-for Streamlit's WebSocket connection and includes the custom component assets.
+Import this repository into Vercel with the repository root as the project
+root. The Python entrypoint and Streamlit component assets are configured in
+`pyproject.toml` and `vercel.json`; no external storage token is required.
+Uploads are handled by the app and are not retained as durable storage.
 
-Create a **public** Vercel Blob store and connect it to this project with its
-`BLOB_READ_WRITE_TOKEN` environment variable. On Vercel, the browser uploads
-media directly to Blob, bypassing the function request-body limit. Supported
-image/video files are limited by Vercel Blob's 5 TB per-file maximum rather
-than an app-level size cap. Uploaded objects are public while available and
-are scheduled to expire after one day; Blob evaluates expiration daily, so
-objects may remain longer. Anyone can use the upload endpoint, so public
-uploads can consume your Blob quota and incur charges.
-
-Only the app's supported media formats can be converted; this is not a
-general-purpose converter for arbitrary file types. Processing very large or
-long videos still depends on the viewer's browser, memory, and connection.
-Vercel function duration limits can close active WebSocket sessions, so users
+The app uses Streamlit WebSockets, so the Vercel configuration enables Fluid
+Compute. Vercel closes WebSocket connections when a function reaches its
+maximum duration (configured here as 300 seconds), so a long-running session
 may need to reconnect.
-
-Local runs continue to use Streamlit's file uploader and its configured size
-limit. Uploaded media in local runs stays on the local app server.
