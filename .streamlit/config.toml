@@ -1,0 +1,24 @@
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "dark"
+primaryColor = "#2563EB"
+backgroundColor = "#050A14"
+secondaryBackgroundColor = "#0B1424"
+textColor = "#E5EDF9"
+linkColor = "#93C5FD"
+borderColor = "#1E3353"
+codeBackgroundColor = "#0C1A2E"
+codeTextColor = "#D7E7FF"
+blueColor = "#60A5FA"
+
+[theme.sidebar]
+backgroundColor = "#080F1D"
+secondaryBackgroundColor = "#101E33"
+textColor = "#E5EDF9"
+linkColor = "#93C5FD"
+borderColor = "#1E3353"
+primaryColor = "#2563EB"
+codeBackgroundColor = "#101E33"
+codeTextColor = "#D7E7FF"

@@ -1,0 +1,43 @@
+<section class="reel" aria-label="Animated ASCII video player">
+  <div class="scene">
+    <video class="source-video" playsinline preload="auto" aria-hidden="true"></video>
+    <img class="source-image" alt="" aria-hidden="true">
+    <canvas class="ascii-canvas" role="img" aria-label="Animated video rendered as ASCII art">
+      Your video rendered as animated ASCII art.
+    </canvas>
+    <div class="scene-shade" aria-hidden="true"></div>
+    <div class="scene-top">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>ASCII / LIVE RENDER</span>
+      <span class="playback-state" role="status" aria-live="polite">LOADING</span>
+      <span class="scene-filename"></span>
+    </div>
+    <div class="scene-caption">
+      <span class="caption-kicker">A MOVING STUDY</span>
+      <span class="reel-title"></span>
+      <span class="reel-subtitle"></span>
+    </div>
+    <button class="scene-play" type="button" aria-label="Play video">
+      <span class="play-symbol" aria-hidden="true"></span>
+      <span class="scene-play-label">PLAY THE REEL</span>
+    </button>
+    <div class="load-message" role="status" aria-live="polite">Loading your video…</div>
+  </div>
+
+  <div class="player-controls" aria-label="Video controls">
+    <button class="control-button play-toggle" type="button" aria-label="Play video">PLAY</button>
+    <button class="control-button audio-toggle" type="button" aria-label="Unmute audio">SOUND OFF</button>
+    <input class="seek" type="range" min="0" max="1000" value="0" aria-label="Seek video">
+    <span class="time-label" aria-live="off">0:00</span>
+    <button class="control-button record-toggle" type="button" aria-label="Record reel">RECORD REEL</button>
+    <button class="control-button image-download" type="button" aria-label="Prepare PNG download" hidden>PREPARE PNG</button>
+  </div>
+  <div class="record-options" hidden>
+    <label for="record-text-mode">Text in downloaded reel</label>
+    <select class="record-text-mode" id="record-text-mode">
+      <option value="with">With title and caption</option>
+      <option value="without">Without text</option>
+    </select>
+  </div>
+  <a class="download-link" hidden>Download recorded reel</a>
+</section>
