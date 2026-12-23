@@ -29,3 +29,20 @@ WebM recording.
 
 The default upload limit is 50 MB. Recording is performed by the browser and
 is supported in current Chromium-based browsers.
+
+## Deploy to Vercel
+
+The project includes a Vercel ASGI entry point and configuration. Import this
+repository into Vercel with the repository root as the project root, then
+deploy using the Python framework preset. `vercel.json` enables Fluid Compute
+for Streamlit's WebSocket connection and includes the custom component assets.
+
+Vercel's default function request-body limit is 4.5 MB, so uploads are limited
+to 4 MB on Vercel; local runs retain the 50 MB limit. Larger Vercel uploads
+require enabling Vercel's 20 MiB request-body option on an eligible plan and
+raising the app's upload limit accordingly. Vercel function duration limits
+can close active WebSocket sessions, so users may need to reconnect.
+
+Uploaded media is sent to the deployed app server for processing and isn't
+persisted by this app. The Vercel function's in-memory session also isn't
+durable across restarts or deployments.

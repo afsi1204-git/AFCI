@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "python",
+  "fluid": true,
+  "functions": {
+    "vercel_app.py": {
+      "maxDuration": "max",
+      "includeFiles": "{app.py,reel_component.py,reel.html,reel.css,reel.js,splash.html,splash.css,splash.js,.streamlit/config.toml}"
+    }
+  }
+}

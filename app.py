@@ -3,6 +3,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import mimetypes
+import os
 from pathlib import Path
 
 import streamlit as st
@@ -35,7 +36,8 @@ if not st.session_state.get("studio_open", False):
 
 st.session_state.setdefault("image_zoom", 100)
 
-MAX_UPLOAD_SIZE = 50
+IS_VERCEL = os.environ.get("VERCEL") == "1"
+MAX_UPLOAD_SIZE = 4 if IS_VERCEL else 50
 IMAGE_EXTENSIONS = {".bmp", ".jpg", ".jpeg", ".png", ".webp"}
 
 st.title("AFCI Video Maker")
@@ -49,7 +51,10 @@ with st.sidebar:
         "Upload a video or image",
         type=["mp4", "webm", "mov", "m4v", "bmp", "jpg", "jpeg", "png", "webp"],
         max_upload_size=MAX_UPLOAD_SIZE,
-        help="MP4, WebM, JPG, PNG, and WebP work best. Files are handled only by this app.",
+        help=(
+            "MP4, WebM, JPG, PNG, and WebP work best. "
+            f"Files are handled only by this app; the upload limit is {MAX_UPLOAD_SIZE} MB."
+        ),
     )
     uploaded_is_image = uploaded_media is not None and (
         (uploaded_media.type or "").startswith("image/")
