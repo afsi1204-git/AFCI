@@ -5,7 +5,7 @@
   "functions": {
     "vercel_app.py": {
       "maxDuration": "max",
-      "includeFiles": "{app.py,reel_component.py,reel.html,reel.css,reel.js,splash.html,splash.css,splash.js,.streamlit/config.toml}"
+      "includeFiles": "{app.py,blob_upload.py,blob_upload.html,blob_upload.css,blob_upload.js,reel_component.py,reel.html,reel.css,reel.js,splash.html,splash.css,splash.js,.streamlit/config.toml}"
     }
   }
 }

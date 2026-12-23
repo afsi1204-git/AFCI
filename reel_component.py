@@ -18,3 +18,10 @@ reel_player = st.components.v2.component(
     css=(_COMPONENT_DIRECTORY / "reel.css").read_text(encoding="utf-8"),
     js=(_COMPONENT_DIRECTORY / "reel.js").read_text(encoding="utf-8"),
 )
+
+blob_uploader = st.components.v2.component(
+    "afci_blob_uploader",
+    html=(_COMPONENT_DIRECTORY / "blob_upload.html").read_text(encoding="utf-8"),
+    css=(_COMPONENT_DIRECTORY / "blob_upload.css").read_text(encoding="utf-8"),
+    js=(_COMPONENT_DIRECTORY / "blob_upload.js").read_text(encoding="utf-8"),
+)

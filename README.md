@@ -37,16 +37,20 @@ repository into Vercel with the repository root as the project root, then
 deploy using the Python framework preset. `vercel.json` enables Fluid Compute
 for Streamlit's WebSocket connection and includes the custom component assets.
 
-Vercel's default function request-body limit is 4.5 MB, so uploads are limited
-to 4 MB on Vercel by default; local runs retain the 50 MB limit. To allow
-uploads up to 19 MB on Vercel, enable its 20 MiB request-body option: use an
-eligible Pro or Enterprise plan, enable Fluid Compute, set function memory to
-4 GB in the Vercel project settings, and add the environment variable
-`VERCEL_SUPPORT_LARGE_REQUEST_BODY=1` for the deployment environments. The app
-uses the 19 MB limit only when that variable is set. Redeploy after changing
-these settings. Vercel function duration limits can close active WebSocket
-sessions, so users may need to reconnect.
+Create a **public** Vercel Blob store and connect it to this project with its
+`BLOB_READ_WRITE_TOKEN` environment variable. On Vercel, the browser uploads
+media directly to Blob, bypassing the function request-body limit. Supported
+image/video files are limited by Vercel Blob's 5 TB per-file maximum rather
+than an app-level size cap. Uploaded objects are public while available and
+are scheduled to expire after one day; Blob evaluates expiration daily, so
+objects may remain longer. Anyone can use the upload endpoint, so public
+uploads can consume your Blob quota and incur charges.
 
-Uploaded media is sent to the deployed app server for processing and isn't
-persisted by this app. The Vercel function's in-memory session also isn't
-durable across restarts or deployments.
+Only the app's supported media formats can be converted; this is not a
+general-purpose converter for arbitrary file types. Processing very large or
+long videos still depends on the viewer's browser, memory, and connection.
+Vercel function duration limits can close active WebSocket sessions, so users
+may need to reconnect.
+
+Local runs continue to use Streamlit's file uploader and its configured size
+limit. Uploaded media in local runs stays on the local app server.
